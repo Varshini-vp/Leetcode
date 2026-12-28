@@ -1,15 +1,17 @@
 class Solution {
     public int pivotIndex(int[] nums) {
+        int total=0;
+        int leftSum=0,rightSum=0;
         for (int i=0;i<nums.length;i++){
-            int sumLeft=0,sumRight=0;
-            for (int j=nums.length-1;j>i;j--){
-                sumRight+=nums[j];
-            }
-            for (int k=0;k<i;k++){
-                sumLeft+=nums[k];
-            }
-            if (sumLeft==sumRight){
+            total+=nums[i];
+        }
+        for (int i=0;i<nums.length;i++){
+            rightSum=total-leftSum-nums[i];
+            if (rightSum==leftSum){
                 return i;
+            }
+            else{
+                leftSum+=nums[i];
             }
         }
         return -1;
